@@ -106,6 +106,14 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: "manage-bookings",
+        element: (
+          <PrivateRoute>
+            <ManageBookings></ManageBookings>
+          </PrivateRoute>
+        ),
+      },
+      {
         path: "profile",
         element: (
           <PrivateRoute>

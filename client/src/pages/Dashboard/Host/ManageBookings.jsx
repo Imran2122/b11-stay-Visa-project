@@ -1,6 +1,35 @@
 import { Helmet } from 'react-helmet-async'
+import useAuth from "../../../hooks/useAuth";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import { useQuery } from "@tanstack/react-query";
+import LoadingSpinner from "../../../components/Shared/LoadingSpinner";
+import BookingDataRow from '../TableRows/BookingDataRow';
+
 
 const ManageBookings = () => {
+//fetch all booking
+
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
+  const {
+    data: bookings = [],
+    isLoading,
+    refetch,
+  } = useQuery({
+    queryKey: ["my-bookings", user?.email],
+    
+    queryFn: async () => {
+      const { data } = await axiosSecure.get(`/manage-bookings/${user?.email}`);
+      console.log(data);
+      return data;
+    },
+  });
+
+  console.log(bookings);
+  if(isLoading) return <LoadingSpinner></LoadingSpinner>
+
+
+
   return (
     <>
       <Helmet>
@@ -52,7 +81,18 @@ const ManageBookings = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody>{/* Table row data */}</tbody>
+                <tbody>{/* Table row data */}
+ {/* Table Row Data */}
+
+                  {bookings.map((booking) => (
+                    <BookingDataRow
+                      booking={booking}
+                      key={booking._id}
+                      refetch={refetch}
+                    ></BookingDataRow>
+                  ))}
+
+                </tbody>
               </table>
             </div>
           </div>

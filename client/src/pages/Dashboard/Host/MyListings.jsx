@@ -16,7 +16,7 @@ const MyListings = () => {
   } = useQuery({
     queryKey: ["rooms", user?.email],
     queryFn: async () => {
-      const { data } = await axiosSecure.get(`/my-listing/${user?.email}`);
+      const { data } = await axiosSecure.get(`/my-listings/${user?.email}`);
       console.log(data);
       return data;
     },
@@ -108,6 +108,7 @@ const MyListings = () => {
 
                   {rooms.map((room) => (
                     <RoomDataRows
+                  
                       key={room._id}
                       handleDelete={handleDelete}
                       room={room}
